@@ -162,13 +162,14 @@ export function ApplicationForm({ initial, submitLabel, pinRequired = false, sho
     update("homestay.languages", next.length ? next : ["한국어"]);
   };
 
-  const selectedDistrictNo = form.district?.no ?? "12";
-  const selectedDistrictBans = districtBansByNo[selectedDistrictNo] ?? districtBansByNo["12"];
+  const selectedDistrictNo = form.district?.no ?? "";
+  const selectedDistrictBans = districtBansByNo[selectedDistrictNo] ?? [];
   const selectedDistrictBan = form.district?.ban && selectedDistrictBans.includes(form.district.ban)
     ? form.district.ban
-    : selectedDistrictBans[0];
+    : selectedDistrictBans[0] ?? "";
 
   const updateDistrictNo = (no: string) => {
+    if (!no) return;
     setDistrictManual(true);
     setForm((prev) => ({
       ...prev,
@@ -177,10 +178,11 @@ export function ApplicationForm({ initial, submitLabel, pinRequired = false, sho
   };
 
   const updateDistrictBan = (ban: string) => {
+    if (!selectedDistrictNo || !ban) return;
     setDistrictManual(true);
     setForm((prev) => ({
       ...prev,
-      district: makeManualDistrict(prev.district?.no ?? "12", ban)
+      district: makeManualDistrict(selectedDistrictNo, ban)
     }));
   };
 
