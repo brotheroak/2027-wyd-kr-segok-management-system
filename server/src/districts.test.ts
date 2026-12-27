@@ -26,6 +26,29 @@ test("구역반 판별은 아이파크를 8구역 2반으로 처리한다", () =
   assert.equal(result.ban, "8-2");
 });
 
+test("구역반 판별은 자곡로7길의 모든 번지를 8구역 1반으로 처리한다", () => {
+  const addresses = [
+    "서울특별시 강남구 자곡로 7길 4",
+    "서울특별시 강남구 자곡로7길 8-1",
+    "서울특별시 강남구 자곡로 7길 20-11",
+    "서울특별시 강남구 자곡로 7길 26",
+    "서울특별시 강남구 자곡로7길 30",
+    "서울특별시 강남구 자곡로 7길 32-2",
+    "서울특별시 강남구 자곡로7길 36-9"
+  ];
+  for (const address of addresses) {
+    const result = assignDistrict(address, "101동 502호");
+    assert.equal(result.no, "8", address);
+    assert.equal(result.ban, "8-1", address);
+  }
+});
+
+test("구역반 판별은 자곡로7길 주소에 건물명이 붙어도 8구역 1반을 유지한다", () => {
+  const result = assignDistrict("서울특별시 강남구 자곡로 7길 26 (자곡동)", "");
+  assert.equal(result.no, "8");
+  assert.equal(result.ban, "8-1");
+});
+
 test("구역반 판별은 방죽1마을 주소 번호로 9구역 반을 나눈다", () => {
   const lower = assignDistrict("서울특별시 강남구 밤고개로24길 42", "");
   assert.equal(lower.no, "9");
